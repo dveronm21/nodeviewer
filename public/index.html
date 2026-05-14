@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NODEVIEWER</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">NV</div>
+      <div>
+        <h1>NODEVIEWER</h1>
+        <p>Red local, Node.js e IoT</p>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-title">Escaneo</div>
+      <label>
+        Redes CIDR
+        <textarea id="networks" rows="4" placeholder="192.168.1.0/24"></textarea>
+      </label>
+      <label>
+        Puertos TCP
+        <textarea id="ports" rows="5"></textarea>
+      </label>
+      <div class="grid two">
+        <label>
+          Timeout
+          <input id="timeout" type="number" min="200" max="5000" value="650">
+        </label>
+        <label>
+          Hilos
+          <input id="concurrency" type="number" min="8" max="512" value="96">
+        </label>
+      </div>
+      <div class="actions">
+        <button id="scanBtn" class="primary">Iniciar</button>
+        <button id="stopBtn">Detener</button>
+      </div>
+    </section>
+
+    <section class="panel compact">
+      <div class="panel-title">Servidores Node locales</div>
+      <div id="localNode" class="local-list"></div>
+    </section>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <div id="status" class="status">Esperando escaneo</div>
+        <div id="progressText" class="muted">Sin actividad</div>
+      </div>
+      <div class="toolbar">
+        <input id="filter" type="search" placeholder="Filtrar por IP, puerto, etiqueta o banner">
+        <button id="exportBtn">Exportar JSON</button>
+      </div>
+    </header>
+
+    <section class="metrics">
+      <div>
+        <span id="metricHosts">0</span>
+        <small>hosts</small>
+      </div>
+      <div>
+        <span id="metricPorts">0</span>
+        <small>puertos</small>
+      </div>
+      <div>
+        <span id="metricNode">0</span>
+        <small>Node.js</small>
+      </div>
+      <div>
+        <span id="metricIot">0</span>
+        <small>IoT</small>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="hosts-wrap">
+        <div class="section-head">
+          <h2>Dispositivos detectados</h2>
+          <div id="count" class="muted">0 resultados</div>
+        </div>
+        <div id="hosts" class="hosts"></div>
+      </div>
+
+      <div class="events-wrap">
+        <div class="section-head">
+          <h2>Eventos</h2>
+        </div>
+        <div id="events" class="events"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

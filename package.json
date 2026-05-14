@@ -1,0 +1,20 @@
+{
+  "name": "nodeviewer",
+  "version": "1.0.0",
+  "description": "Descubrimiento local de servidores Node.js, equipos IoT y puertos abiertos en la red actual.",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "scan": "node src/cli-scan.js"
+  },
+  "keywords": [
+    "network-discovery",
+    "nodejs",
+    "iot",
+    "port-scanner",
+    "ssdp",
+    "mdns"
+  ],
+  "license": "MIT"
+}
